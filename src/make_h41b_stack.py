@@ -9,7 +9,7 @@ from sklearn.linear_model import Ridge
 
 from common import ID_COL, ROUTE_COL, TIME_COL, ensure_columns, load_df, metric_parts, save_json
 
-EXPERIMENT_NAME = "H41b_honest_stack_h27b_h39_h23"
+EXPERIMENT_NAME = "H41b_meta_fit_h27b_h39_h23"
 TIME_DECAY = 0.97  # per-day decay: recent OOF samples get higher weight
 
 OOF_FILES = {
@@ -140,7 +140,7 @@ def main() -> None:
         }
 
     score, wape, bias = metric_parts(meta["y_true"].values, meta_pred)
-    print("\nHonest stack OOF:")
+    print("\nMeta-model training diagnostic (not a held-out score):")
     print(f"SCORE = {score:.6f}")
     print(f"WAPE  = {wape:.6f}")
     print(f"BIAS  = {bias:.6f}")
@@ -202,6 +202,8 @@ def main() -> None:
 
     summary = {
         "experiment_name": EXPERIMENT_NAME,
+        "score_scope": "meta_model_training_fit",
+        "held_out_evaluation": False,
         "score": float(score),
         "wape": float(wape),
         "bias": float(bias),
